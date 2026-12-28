@@ -6,6 +6,23 @@
   --muted: #555;
   --accent: #1f3a5f;
   --rule: #d0d7de;
+  --surface: #ffffff;
+  --hover-surface: #f3f6fa;
+  --focus: #0b63ce;
+  color-scheme: light;
+}
+
+@media screen {
+  html[data-theme="dark"] {
+    --ink: #e6edf7;
+    --muted: #b8c2d1;
+    --accent: #a9c7ff;
+    --rule: #64748b;
+    --surface: #111827;
+    --hover-surface: #25334a;
+    --focus: #8cc8ff;
+    color-scheme: dark;
+  }
 }
 
 @page {
@@ -20,6 +37,7 @@
 html, body {
   margin: 0;
   padding: 0;
+  background: var(--surface);
 }
 
 body {
@@ -30,7 +48,7 @@ body {
   max-width: 8.5in;
   margin: 0 auto;
   padding: 0.5in 0.75in;
-  background: #ffffff;
+  background: var(--surface);
 }
 
 /* Header */
@@ -159,6 +177,20 @@ section h2 {
   margin-bottom: 3pt;
 }
 
+a {
+  color: var(--accent);
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+a:focus-visible,
+.action:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
 /* Web-only resume toolbar */
 .resume-actions {
   display: flex;
@@ -174,7 +206,7 @@ section h2 {
   font-size: 10pt;
   line-height: 1.2;
   color: var(--accent);
-  background: #fff;
+  background: var(--surface);
   border: 1px solid var(--rule);
   border-radius: 4px;
   padding: 6pt 10pt;
@@ -184,6 +216,15 @@ section h2 {
 
 .resume-actions .action:hover {
   border-color: var(--accent);
+  background: var(--hover-surface);
+}
+
+.theme-control {
+  display: flex;
+  align-items: center;
+  gap: 6pt;
+  font-size: 10pt;
+  color: var(--muted);
 }
 
 /* Keep the public resume readable on narrow screens without horizontal scroll. */
@@ -208,8 +249,14 @@ section h2 {
 
 /* Print tweaks */
 @media print {
+  html {
+    color-scheme: light !important;
+  }
+
   body {
     padding: 0;
+    color: var(--ink);
+    background: var(--surface);
   }
 
   .resume-actions {
